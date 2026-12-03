@@ -1,0 +1,17 @@
+load,method,endpoint,grid_weight_cap_for_comparison,centers_used,accepted_passes,evaluation_count,training_seconds,relative_H1
+odd,adaptive blocks,grid-work checkpoint,32,4,496,3261,7.0002,0.5766805563
+odd,adaptive blocks,grid-work checkpoint,512,5,1801,12580,24.6714,0.5300756862
+odd,adaptive blocks,pass limit,,7,20000,179566,606.4515,0.4590642656
+odd,singleton-only,grid-work checkpoint,32,3,472,3262,14.5619,0.6445886323
+odd,singleton-only,grid-work checkpoint,512,4,1663,12582,53.1436,0.6085626066
+odd,singleton-only,pass limit,,6,20000,184861,512.2858,0.5305498232
+odd,fixed grid,lowest validation energy of ten widths,32,16,,3261,0.2418,0.4101976362
+odd,fixed grid,lowest validation energy of ten widths,512,16,,12578,0.9308,0.3112859324
+asymmetric,adaptive blocks,grid-work checkpoint,32,7,2651,11632,33.8772,0.1637301667
+asymmetric,adaptive blocks,grid-work checkpoint,512,7,3786,17967,63.6654,0.1575703019
+asymmetric,adaptive blocks,pass limit,,10,20000,110186,573.9263,0.1138177925
+asymmetric,singleton-only,grid-work checkpoint,32,6,2267,11635,69.4006,0.2479672373
+asymmetric,singleton-only,grid-work checkpoint,512,6,3338,17965,104.6936,0.2262765390
+asymmetric,singleton-only,pass limit,,7,20000,126803,501.5594,0.1847295799
+asymmetric,fixed grid,lowest validation energy of ten widths,32,16,,11630,0.8915,0.0949147530
+asymmetric,fixed grid,lowest validation energy of ten widths,512,16,,17965,1.3298,0.0629249067

@@ -96,8 +96,7 @@ def plot_two_sites(ax):
 def main():
     apply_figure_style()
     fig, (single, double) = plt.subplots(1, 2, figsize=(FIGURE_WIDTH, 2.05), layout="constrained")
-    for ax in (single, double):
-        ax.spines[["top", "right"]].set_visible(False)
+    single.spines[["top", "right"]].set_visible(False)
     plot_single_site(single)
     plot_two_sites(double)
     destination = Path(__file__).with_name("paper-site_splitting.pdf")

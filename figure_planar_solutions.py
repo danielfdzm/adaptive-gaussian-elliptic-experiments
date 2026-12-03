@@ -71,10 +71,10 @@ def main():
     half_pixel = (axis[1] - axis[0]) / 2
     extent = (axis[0] - half_pixel, axis[-1] + half_pixel) * 2
     for col, (solution, center, method) in enumerate(zip(
-            solutions, centers, ("Algorithm 3.1", "Singleton-only control"))):
+            solutions, centers, ("With block merging", "Without block merging"))):
         for row in (0, 1):
             ax = fig.add_subplot(grid[row, col])
-            ax.spines[["top", "right"]].set_visible(False)
+            ax.spines[["top", "right"]].set_visible(True)
             if row == 0:
                 field_image = ax.imshow(solution, origin="lower", extent=extent, cmap=field_colors,
                                         norm=field_scale, interpolation="bilinear")

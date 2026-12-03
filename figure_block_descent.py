@@ -1,4 +1,4 @@
-"""Figure 1: one target of family L3 (linear model), Algorithm 3.1 and its singleton-only control.
+"""Figure 1 compares descent with and without merging on a linear target of family L3.
 
 Run  python3 figure_block_descent.py  to regenerate paper-block_descent.pdf (about 20 s).
 Requires NumPy, SciPy, matplotlib and pdfLaTeX with PGF and Latin Modern.
@@ -43,8 +43,8 @@ def main():
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     a, b = axes
-    a.plot(tb[:, 0], tb[:, 1], color=BLUE, linewidth=1.5, label="Algorithm 3.1", zorder=3)
-    a.plot(to[:, 0], to[:, 1], color=RED, linewidth=1.5, linestyle=RED_DASHES, label="singleton-only control")
+    a.plot(tb[:, 0], tb[:, 1], color=BLUE, linewidth=1.5, label="With merging", zorder=3)
+    a.plot(to[:, 0], to[:, 1], color=RED, linewidth=1.5, linestyle=RED_DASHES, label="Without merging")
     a.set_yscale("log")
     a.set_ylim(1e-10, 3)
     a.set_yticks([1e-9, 1e-6, 1e-3, 1])
@@ -56,7 +56,7 @@ def main():
     fig.legend(*a.get_legend_handles_labels(), loc="outside upper center", ncol=2, frameon=False, handlelength=2.6)
     out = Path(__file__).with_name("paper-block_descent.pdf")
     fig.savefig(out)
-    print("wrote", out, "| Algorithm 3.1: %d passes, final e_H %.1e | singleton-only control: %d passes, final e_H %.1e, weight/amplitude %.2f"
+    print("wrote", out, "| with merging: %d passes, final e_H %.1e | without merging: %d passes, final e_H %.1e, weight/amplitude %.2f"
           % (tb[-1, 0], tb[-1, 1], to[-1, 0], to[-1, 1], to[-1, 2]))
 
 

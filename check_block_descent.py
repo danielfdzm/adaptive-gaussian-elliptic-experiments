@@ -297,7 +297,7 @@ def summary(rows):
 def latex_table(table):
     """Body of Table 1: one row per family, entries for the linear and the semilinear model."""
     out = ["\\begin{tabular}{@{}lrrrrrrr@{}}\\toprule",
-           "& & \\multicolumn{3}{c}{\\cref{alg:joint-adaptive}} & \\multicolumn{3}{c}{Singleton-only control}\\\\",
+           "& & \\multicolumn{3}{c}{With merging} & \\multicolumn{3}{c}{Without merging}\\\\",
            "\\cmidrule(lr){3-5}\\cmidrule(l){6-8}",
            "Domain & $P$ & Met tol. & Passes & Coeff. & Met tol. & $10^2e_H$ & Weight\\\\", "\\midrule"]
     for fam in dict.fromkeys(t["family"] for t in table):
@@ -479,7 +479,7 @@ def main():
     groups, table = summary(rows)
     tot = lambda key: sum(t[key] for t in table)
     print("3. Table 1")
-    print("   family lambda met tol. passes med (max)  coeff  | singleton-only met tol.  e_H range            weight")
+    print("   family lambda met tol. passes med (max)  coeff  | without merging: met tol.  e_H range            weight")
     for t in table:
         print("   %-4s   %-5s  %3d/%-3d  %5d (%5d)    %5.2f  |   %3d/%-3d        %.1e to %.1e   %5.1f" % (
             t["family"], fmt_lam(t["lam"]), t["solved"], t["n"], t["passes_median"], t["passes_max"], t["coef"],
@@ -491,7 +491,7 @@ def main():
     print("   %d ended with the blocks of the target; a bound was active at some step of %d runs and at the end of %d;" % (
         tot("shape"), tot("bound_steps"), tot("bound_end")))
     print("   largest final error %.2e, largest coefficient ratio %.3f" % (worst, coef))
-    print("   singleton-only control: %d runs met the error tolerance, %d at the pass limit, errors %.2e to %.2e, largest weight ratio %.1f" % (
+    print("   Without merging: %d runs met the error tolerance, %d at the pass limit, errors %.2e to %.2e, largest weight ratio %.1f" % (
         tot("o_solved"), tot("o_limit"), o_lo, o_hi, max(t["o_weight"] for t in table)))
     print("4. Unsolved runs")
     uns = unseeded_control(groups)
